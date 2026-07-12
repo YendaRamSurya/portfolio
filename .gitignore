@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# LibreOffice / temp leftovers
+.~lock.*#
+*.tmp
+
+# Editor
+.vscode/
+.idea/
+
+# Node / build (if you add tooling later)
+node_modules/
+dist/

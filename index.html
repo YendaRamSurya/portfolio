@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#131315">
+<title>Ram Surya Yenda | AI/ML</title>
+<meta name="description" content="Ram Surya Yenda, Senior Data Scientist. Forecasting at scale and deep learning from first principles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#131315; --bg-2:#0e0e10; --panel:#1a1a1e; --card:#161619;
+    --fg:#f3f3f4; --muted:#9a9aa3; --dim:#63636b;
+    --line:#26262b; --line-2:#33333a;
+    --green:#146c44; --green-h:#1a8253;
+    --blue:#5b8cff;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --max:1120px;
+    /* tile gradients sampled from reference */
+    --g-blue:linear-gradient(125deg,#2b4571 0%,#41628e 55%,#6182aa 100%);
+    --g-steel:linear-gradient(155deg,#6a86ac 0%,#89a2c2 100%);
+    --g-purple:linear-gradient(150deg,#655a94 0%,#8676ad 100%);
+    --g-dark:linear-gradient(120deg,#1b2030 0%,#101119 100%);
+    --g-magenta:linear-gradient(100deg,#2b57c9 0%,#4a54b0 42%,#8a4aa6 72%,#c14f8f 100%);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg); color:var(--fg); font-family:var(--sans);
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.011em}
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 26px}
+  .mono{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+
+  header{position:sticky; top:0; z-index:20; backdrop-filter:blur(12px);
+    background:rgba(19,19,21,.72); border-bottom:1px solid var(--line)}
+  header .wrap{display:flex; align-items:center; justify-content:space-between; height:58px}
+  .logo{font-weight:700; font-size:15px; letter-spacing:-.02em}
+  .logo b{color:#fff}
+  nav a{color:var(--muted); font-size:13.5px; margin-left:22px; transition:color .15s}
+  nav a:hover{color:#fff}
+  @media(max-width:680px){nav{display:none}}
+
+  /* HERO: split with bento grid */
+  .hero{padding:70px 0 26px}
+  .hero-grid{display:grid; grid-template-columns:0.82fr 1.18fr; gap:44px; align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr; gap:34px}}
+  .intro .kick{font-size:14px; color:var(--fg); margin-bottom:20px}
+  .intro h1{font-size:clamp(36px,5vw,54px); line-height:1.02; font-weight:800; letter-spacing:-.035em}
+  .intro p{color:var(--muted); font-size:16.5px; max-width:400px; margin-top:20px}
+  .actions{margin-top:28px; display:flex; gap:10px; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:500;
+    padding:10px 16px; border-radius:9px; border:1px solid transparent; transition:.15s}
+  .btn.green{background:var(--green); color:#fff}
+  .btn.green:hover{background:var(--green-h)}
+  .btn.ghost{background:var(--panel); border-color:var(--line-2); color:var(--fg)}
+  .btn.ghost:hover{border-color:#45454e}
+  .intro .foot{margin-top:22px; font-size:13px; color:var(--dim)}
+
+  /* bento */
+  .bento{display:grid; grid-template-columns:1.6fr 1fr; grid-auto-rows:minmax(120px,auto); gap:12px}
+  @media(max-width:560px){.bento{grid-template-columns:1fr}}
+  .tile{border-radius:16px; padding:20px 22px; position:relative; overflow:hidden;
+    border:1px solid rgba(255,255,255,.06); display:flex; flex-direction:column; justify-content:flex-start; min-height:120px}
+  .tile .lab{font-size:12.5px; color:rgba(255,255,255,.72); margin-bottom:4px}
+  .tile .big{font-size:clamp(22px,2.6vw,30px); font-weight:700; letter-spacing:-.02em; color:#fff; line-height:1.05}
+  .tile .cap{font-size:12.5px; color:rgba(255,255,255,.62); margin-top:auto; padding-top:10px}
+  .t-blue{background:var(--g-blue)}
+  .t-steel{background:var(--g-steel)}
+  .t-steel .lab,.t-steel .cap{color:rgba(20,25,40,.72)}
+  .t-steel .big{color:#0e1524}
+  .t-purple{background:var(--g-purple)}
+  .t-dark{background:var(--g-dark); border-color:var(--line-2)}
+  .t-mag{background:var(--g-magenta)}
+  .span2{grid-column:span 2}
+  @media(max-width:560px){.span2{grid-column:span 1}}
+
+  .band{border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:44px}
+  .band .wrap{padding:20px 26px; text-align:center}
+  .band span{font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim)}
+
+  section{padding:60px 0; border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  .label{margin-bottom:26px; display:flex; align-items:center; gap:12px}
+  .label .num{font-family:var(--mono); font-size:11px; color:var(--dim)}
+  h2{font-size:24px; font-weight:600; letter-spacing:-.02em}
+
+  .about-grid{display:grid; grid-template-columns:1.5fr 1fr; gap:44px; align-items:start}
+  @media(max-width:720px){.about-grid{grid-template-columns:1fr; gap:30px}}
+  .about-grid p{color:var(--muted); margin-bottom:16px}
+  .about-grid p strong{color:var(--fg); font-weight:500}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  .stat{background:var(--bg); padding:16px 18px}
+  .stat b{display:block; font-size:20px; font-weight:600; letter-spacing:-.02em}
+  .stat span{font-size:12px; color:var(--muted)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:24px}
+  .chip{font-family:var(--mono); font-size:11px; color:var(--muted); border:1px solid var(--line-2); border-radius:6px; padding:5px 10px}
+
+  .value h3{font-size:20px; font-weight:500; letter-spacing:-.02em; max-width:700px; line-height:1.4}
+  .value h3 em{font-style:normal; color:var(--muted)}
+  .value-cols{display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:26px}
+  @media(max-width:640px){.value-cols{grid-template-columns:1fr; gap:20px}}
+  .value-cols .k{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
+  .value-cols p{color:var(--fg); font-size:14.5px; line-height:1.55}
+
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media(max-width:680px){.proj-grid{grid-template-columns:1fr}}
+  .proj{border:1px solid var(--line); border-radius:14px; padding:20px; background:var(--card); display:flex; flex-direction:column; transition:.15s}
+  .proj:hover{border-color:var(--line-2); background:#1b1b1f}
+  .proj .tag{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue)}
+  .proj h3{font-size:16px; font-weight:600; letter-spacing:-.01em; margin:8px 0 6px}
+  .proj p{color:var(--muted); font-size:13.5px; line-height:1.5}
+  .proj .lnk{margin-top:8px; font-size:13px}
+  .proj .lnk a{color:var(--fg); border-bottom:1px solid var(--line-2)}
+  .proj .lnk a:hover{border-color:#fff}
+  .proj .stack{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+  .proj .stack span{font-family:var(--mono); font-size:10px; color:var(--dim); border:1px solid var(--line); border-radius:5px; padding:3px 7px}
+  .repo{margin-top:16px; font-size:13px; color:var(--muted)}
+  .repo a{color:var(--fg); border-bottom:1px solid var(--line-2)}
+  .repo a:hover{border-color:#fff}
+
+  .artifact{border:1px solid var(--line); border-radius:16px; padding:26px; background:var(--card)}
+  .artifact .top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:6px}
+  .artifact h3{font-size:18px; font-weight:600; letter-spacing:-.01em}
+  .artifact .badge{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line-2); border-radius:999px; padding:4px 10px}
+  .row{display:grid; grid-template-columns:130px 1fr; gap:16px; padding:14px 0; border-top:1px solid var(--line)}
+  @media(max-width:600px){.row{grid-template-columns:1fr; gap:4px}}
+  .row .k{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding-top:2px}
+  .row .v{color:var(--fg); font-size:14.5px; line-height:1.55}
+  .row .v em{font-style:normal; color:var(--muted)}
+  .vp{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  @media(max-width:600px){.vp{grid-template-columns:1fr; gap:12px}}
+  .vp .sk{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin-bottom:4px}
+  .row .v a{color:#fff; border-bottom:1px solid var(--line-2)}
+  .row .v a:hover{border-color:#fff}
+
+  .contact h2{font-size:clamp(26px,4vw,38px); letter-spacing:-.03em; max-width:600px}
+  .contact .links{margin-top:24px; display:flex; flex-wrap:wrap; gap:20px}
+  .contact .links a{font-size:14.5px; color:var(--muted); border-bottom:1px solid transparent; padding-bottom:2px; transition:.15s}
+  .contact .links a:hover{color:#fff; border-color:#fff}
+
+  footer{padding:28px 0}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
+  footer span{font-family:var(--mono); font-size:11px; color:var(--dim)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Ram Surya <b>Yenda</b></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#value">Value</a>
+      <a href="#work">Work</a>
+      <a href="#artifact">Artifact</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-bottom:0">
+    <div class="hero-grid">
+      <div class="intro">
+        <div class="kick">AI / ML &middot; Forecasting &middot; Deep Learning</div>
+        <h1>Ram Surya<br>Yenda</h1>
+        <p>Senior Data Scientist building forecasting systems at scale and deep-learning models from first principles.</p>
+        <div class="actions">
+          <a class="btn green" href="#work">View work</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+        <div class="foot">Forecasting &middot; Transformers &middot; Explainable AI</div>
+      </div>
+
+      <div class="bento">
+        <div class="tile t-blue span2">
+          <div class="lab">Experience</div>
+          <div class="big">Senior Data Scientist, Walmart</div>
+          <div class="cap">Forecasting systems supporting ~$500B in planning decisions</div>
+        </div>
+        <div class="tile t-steel">
+          <div class="lab">Scale</div>
+          <div class="big">20K+ series</div>
+          <div class="cap">Global + local models at 3% WMAPE</div>
+        </div>
+        <div class="tile t-purple">
+          <div class="lab">Built From Scratch</div>
+          <div class="big">ViT · DETR · VLM</div>
+          <div class="cap">PyTorch, first principles</div>
+        </div>
+        <div class="tile t-dark">
+          <div class="lab">Foundation</div>
+          <div class="big">MS Financial Math · 4.0</div>
+          <div class="cap">Quant + algorithmic trading</div>
+        </div>
+        <div class="tile t-mag span2">
+          <div class="lab">Now</div>
+          <div class="big">Explainable, trustworthy AI</div>
+          <div class="cap">Multi-agent frameworks for forecast explainability</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="band"><div class="wrap"><span>Forecasting at scale &nbsp;·&nbsp; deep learning from first principles</span></div></div>
+
+<div class="wrap">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="label"><span class="num">01</span><span class="mono">About</span></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a <strong>Senior Data Scientist at Walmart</strong> and an AI/ML graduate student at Indiana Wesleyan University, working across large-scale forecasting and applied deep learning, with a focus on making models explainable.</p>
+        <p>I architect forecasting systems supporting <strong>~$500B in planning</strong> across 20,000+ time series, using global/local models, hierarchical reconciliation, and uncertainty quantification. My foundation: a 4.0 MS in Financial Mathematics (NC State) and an algorithmic-trading background.</p>
+        <div class="chips">
+          <span class="chip">Forecasting</span>
+          <span class="chip">Transformers</span>
+          <span class="chip">Computer Vision</span>
+          <span class="chip">PyTorch</span>
+          <span class="chip">Uncertainty Quantification</span>
+          <span class="chip">MLOps</span>
+          <span class="chip">Explainable AI</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>$500B</b><span>Decisions supported</span></div>
+        <div class="stat"><b>20K+</b><span>Time series</span></div>
+        <div class="stat"><b>3% WMAPE</b><span>Forecast accuracy</span></div>
+        <div class="stat"><b>4.0</b><span>MS Financial Math</span></div>
+        <div class="stat"><b>Top 2%</b><span>DS performance</span></div>
+        <div class="stat"><b>800+</b><span>Production models</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE -->
+  <section id="value" class="value">
+    <div class="label"><span class="num">02</span><span class="mono">Value</span></div>
+    <h3>I turn uncertainty into decisions by pairing financial-math rigor with production ML, and making advanced models <em>explainable enough for leaders to act on.</em></h3>
+    <div class="value-cols">
+      <div>
+        <div class="k">What sets me apart</div>
+        <p>I don't just build accurate models. I quantify uncertainty, reconcile across hierarchies, and explain why they behave as they do.</p>
+      </div>
+      <div>
+        <div class="k">Who I serve</div>
+        <p>Planning leaders who need reliable, interpretable forecasts, and teams that need scalable, well-engineered ML.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="label"><span class="num">03</span><span class="mono">Models Built From Scratch</span></div>
+    <div class="proj-grid">
+      <div class="proj">
+        <div class="tag">Attention</div>
+        <h3>Attention From Scratch</h3>
+        <p>Self-attention from first principles: scaled dot-product, causal masking, and multi-head, then fully vectorized.</p>
+        <div class="stack"><span>PyTorch</span><span>NumPy</span><span>MHA</span></div>
+      </div>
+      <div class="proj">
+        <div class="tag">Image Classification</div>
+        <h3>Vision Transformer</h3>
+        <p>ViT end-to-end: patch embeddings, positional encodings, transformer encoder, and classification head.</p>
+        <div class="stack"><span>PyTorch</span><span>ViT</span></div>
+      </div>
+      <div class="proj">
+        <div class="tag">Distillation</div>
+        <h3>DEiT From Scratch</h3>
+        <p>Data-efficient Image Transformer with distillation token and teacher/student setup.</p>
+        <div class="stack"><span>PyTorch</span><span>DEiT</span><span>Distillation</span></div>
+      </div>
+      <div class="proj">
+        <div class="tag">Object Detection</div>
+        <h3>DETR From Scratch</h3>
+        <p>Detection Transformer for end-to-end detection, with inference on images and video.</p>
+        <div class="lnk">Base model: <a href="https://github.com/RT-DETRs/RT-DETRv4" target="_blank" rel="noopener">RT-DETRv4 →</a></div>
+        <div class="stack"><span>PyTorch</span><span>RT-DETRv4</span><span>Video</span></div>
+      </div>
+      <div class="proj">
+        <div class="tag">Multimodal</div>
+        <h3>Nano Vision-Language Model</h3>
+        <p>Compact VLM built from scratch that fuses image and text to reason over geometry shapes.</p>
+        <div class="stack"><span>PyTorch</span><span>VLM</span></div>
+      </div>
+      <div class="proj">
+        <div class="tag">Forecasting · Professional</div>
+        <h3>Forecasting at Scale</h3>
+        <p>Walmart: 20,000+ time series supporting ~$500B in planning at 3% WMAPE, with hierarchical reconciliation.</p>
+        <div class="stack"><span>NHITS</span><span>PatchTST</span><span>MLflow</span></div>
+      </div>
+    </div>
+    <p class="repo">Code → <a href="https://github.com/YendaRamSurya" target="_blank" rel="noopener">github.com/YendaRamSurya</a></p>
+  </section>
+
+  <!-- ARTIFACT -->
+  <section id="artifact">
+    <div class="label"><span class="num">04</span><span class="mono">Course Artifact</span></div>
+    <div class="artifact">
+      <div class="top">
+        <h3>Submit Smart AI Coach (AI Lab)</h3>
+        <span class="badge">Week 1 · Complete</span>
+      </div>
+      <div class="row"><div class="k">Description</div><div class="v">A ChatGPT custom GPT that helps students review assignments before submitting. It checks requirements, rubric alignment, and missing deliverables, then generates a final checklist, reviewing a student's work rather than writing it.</div></div>
+      <div class="row"><div class="k">Objective</div><div class="v">Solve a real problem (students finish the work but lose points to missed details) while learning to scope, prototype, and test a generative-AI assistant responsibly.</div></div>
+      <div class="row"><div class="k">Process</div><div class="v">Full design-thinking cycle: <em>empathize → define → ideate → prototype → test.</em> Benchmarked three ChatGPT conversations, rated outputs on structure and accuracy, then added a Testing/Review plan and guardrails against doing the work or fabricating rubrics.</div></div>
+      <div class="row"><div class="k">Tools</div><div class="v">ChatGPT custom GPT builder, prompt engineering, design-thinking, responsible-AI guardrails.</div></div>
+      <div class="row"><div class="k">Value</div>
+        <div class="v vp">
+          <div><div class="sk">Unique Value</div>Translates a real user need into a scoped, guard-railed AI product, designing responsible behavior, not just prompting.</div>
+          <div><div class="sk">Relevance</div>Product scoping, prompt design, and guardrails are core to building trustworthy AI assistants anywhere.</div>
+        </div>
+      </div>
+      <div class="row"><div class="k">Deliverables</div><div class="v"><a href="assets/1.4-Machine-Learning-Ram-Surya.pdf" target="_blank" rel="noopener">Write-up (PDF)</a> &nbsp;·&nbsp; <a href="https://chatgpt.com/g/g-6a52bcd92d6c819185d4450782f12612-submit-smart-ai-coach" target="_blank" rel="noopener">Try the Coach</a></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="label"><span class="num">05</span><span class="mono">Contact</span></div>
+    <h2>Let's build trustworthy AI.</h2>
+    <div class="links">
+      <a href="mailto:yendaramsurya@gmail.com">yendaramsurya@gmail.com</a>
+      <a href="https://www.linkedin.com/in/yendaramsurya/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/YendaRamSurya" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Ram Surya Yenda</span>
+    <span>IWU · MLAI-500</span>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
