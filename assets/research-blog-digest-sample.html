@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<body style="margin:0;padding:0;background:#f4f5f7;">
+  <div style="max-width:680px;margin:0 auto;padding:24px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1a1a1a;">
+    <h1 style="font-size:22px;margin:0 0 4px;">Research Blog Digest</h1>
+    <p style="color:#666;margin:0 0 20px;font-size:13px;">Thursday, 23 Jul 2026 &middot; 8 new posts</p>
+
+    <h2 style="font-size:16px;border-bottom:2px solid #e2e4e8;padding-bottom:6px;margin:24px 0 12px;">Google Research</h2>
+
+    <div style="margin:0 0 18px;padding:14px 16px;background:#ffffff;border:1px solid #e2e4e8;border-radius:8px;">
+      <a href="#" style="font-size:15px;font-weight:600;color:#1a56db;text-decoration:none;">SymptomAI: Towards a conversational AI agent for everyday symptom assessment</a>
+      <div style="color:#888;font-size:12px;margin:2px 0 8px;">2026-07-22</div>
+      <div style="font-size:14px;line-height:1.55;color:#2b2b2b;margin-top:6px;white-space:pre-line;">Google Research presents SymptomAI, a research prototype for conversational symptom assessment and differential diagnosis using Gemini Flash 2.0. The key contribution is not a new model architecture so much as a large, in-situ evaluation: 13,917 participants were randomized across five agent prompting strategies, then some later self-reported clinician diagnoses. Board-certified clinicians reviewed transcripts and compared SymptomAI's differential diagnoses against clinician-generated ones. SymptomAI's DDx was preferred over clinician DDx in over 50% of cases and had stronger top-5 accuracy against reported provider diagnoses. A practical finding is that active history-taking matters: agents that asked follow-up questions outperformed a base, user-driven chatbot setup.
+For your time-series interests, the Fitbit analysis is especially relevant. SymptomAI-derived labels for respiratory infection cohorts were correlated with pre-conversation wearable signals—cardiovascular, respiratory, skin temperature, and sleep changes—showing plausible symptom-onset dynamics. This is a useful example of weak/AI-derived labeling for population-scale physiological time-series analysis.
+Why it matters to you: it illustrates how conversational AI can generate structured labels that unlock large-scale wearable time-series studies, while highlighting evaluation caveats around noisy clinical ground truth.</div>
+    </div>
+
+    <div style="margin:0 0 18px;padding:14px 16px;background:#ffffff;border:1px solid #e2e4e8;border-radius:8px;">
+      <a href="#" style="font-size:15px;font-weight:600;color:#1a56db;text-decoration:none;">Towards a quantum computer that learns from its errors</a>
+      <div style="color:#888;font-size:12px;margin:2px 0 8px;">2026-07-22</div>
+      <div style="font-size:14px;line-height:1.55;color:#2b2b2b;margin-top:6px;white-space:pre-line;">Google Research describes a reinforcement learning framework for continuously calibrating a quantum processor while it is running, rather than stopping computation for periodic retuning. In quantum error correction, many physical qubits form a logical qubit, and parity checks produce binary error-detection events. Those events are normally fed to decoders such as AlphaQubit or Tesseract to infer corrections; here they are also used as a learning signal for an RL agent that steers thousands of analog control parameters—frequencies, amplitudes, and phases—to counter hardware drift.
+The experiment ran on Google's Willow superconducting processor. Under injected drift, RL control improved logical stability 3.5×, and after expert human calibration it still reduced logical error rate by another 20%. Reported memory error rates reached below 1 per 1,000 surface-code cycles and 1 per 100 color-code cycles. Simulations with hundreds of qubits suggested training iterations were independent of system size because QEC signals are locally informative.
+For a time-series practitioner, this is essentially online adaptive control from noisy streaming diagnostics. Why it matters to you: it's a concrete example of ML using sequential error signals to stabilize a complex physical system in production.</div>
+    </div>
+
+    <h2 style="font-size:16px;border-bottom:2px solid #e2e4e8;padding-bottom:6px;margin:24px 0 12px;">Netflix Tech Blog</h2>
+
+    <div style="margin:0 0 18px;padding:14px 16px;background:#ffffff;border:1px solid #e2e4e8;border-radius:8px;">
+      <a href="#" style="font-size:15px;font-weight:600;color:#1a56db;text-decoration:none;">In-House LLM Serving at Netflix</a>
+      <div style="color:#888;font-size:12px;margin:2px 0 8px;">2026-07-17</div>
+      <div style="font-size:14px;line-height:1.55;color:#2b2b2b;margin-top:6px;white-space:pre-line;">Netflix describes how it moved LLM serving in-house rather than relying only on hosted APIs, integrating LLM inference into its existing JVM-based model serving platform and GPU-backed Model Scoring Service. The key contribution is a pragmatic production architecture: Triton remains the shared inference substrate, vLLM becomes the default LLM engine, and Netflix exposes both its existing gRPC scoring interface and an OpenAI-compatible HTTP API. The post is especially concrete on trade-offs: vLLM was chosen for easier custom architectures, debugging, and constrained decoding; Triton's vLLM backend simplified packaging but required strict version pinning; custom models still need the Python backend escape hatch. It also covers deployment patterns—Red-Black for stable interfaces, Versioned deployments for breaking schema changes—and operational fixes like FSx model caching and merged Triton/vLLM Prometheus metrics.
+For your CV/imaging trajectory, the serving lessons transfer directly to multimodal or vision-language models: model packaging, GPU rollout, observability, and schema compatibility become as important as architecture choice. Why it matters to you: this is a useful blueprint for taking advanced models from experiments to reliable, observable production inference.</div>
+    </div>
+
+    <h2 style="font-size:16px;border-bottom:2px solid #e2e4e8;padding-bottom:6px;margin:24px 0 12px;">OpenAI</h2>
+
+    <div style="margin:0 0 18px;padding:14px 16px;background:#ffffff;border:1px solid #e2e4e8;border-radius:8px;">
+      <a href="#" style="font-size:15px;font-weight:600;color:#1a56db;text-decoration:none;">Building AI infrastructure with the Effingham County community</a>
+      <div style="color:#888;font-size:12px;margin:2px 0 8px;">2026-07-22</div>
+      <div style="font-size:14px;line-height:1.55;color:#2b2b2b;margin-top:6px;white-space:pre-line;">OpenAI's post announces Project Camellia, a new AI infrastructure effort in Effingham County, Georgia. The emphasis is less on a model release or algorithmic advance and more on the physical and social infrastructure behind large-scale AI: responsible energy planning, local community investment, job creation, and providing access to Codex. The key contribution is positioning AI compute buildout as a community partnership rather than just a data-center deployment, with commitments around energy use and local economic participation.
+For your work in computer vision, imaging, and time-series, the relevance is indirect but real: modern CV and multimodal systems increasingly depend on large-scale compute for pretraining, fine-tuning, synthetic data generation, and evaluation. Infrastructure decisions affect what kinds of models are feasible, how expensive experimentation becomes, and how sustainable large training runs can be. Codex access may also matter practically as tooling support for model development, data pipelines, and experimentation workflows.
+Why it matters to you: this is a reminder that progress in applied AI is constrained not only by architectures and datasets, but by compute availability, energy strategy, and developer tooling.</div>
+    </div>
+
+    <div style="margin:0 0 18px;padding:14px 16px;background:#ffffff;border:1px solid #e2e4e8;border-radius:8px;">
+      <a href="#" style="font-size:15px;font-weight:600;color:#1a56db;text-decoration:none;">How news organizations are using AI to advance their vital missions</a>
+      <div style="color:#888;font-size:12px;margin:2px 0 8px;">2026-07-22</div>
+      <div style="font-size:14px;line-height:1.55;color:#2b2b2b;margin-top:6px;white-space:pre-line;">This OpenAI post is a high-level overview of how news organizations are applying AI across three broad areas: strengthening reporting, growing audiences, and improving business operations. The stated contribution is not a technical method or benchmark, but a positioning piece: OpenAI tools are being used by journalists and publishers worldwide to support core newsroom workflows. The source text does not provide specific model architectures, datasets, evaluation metrics, or implementation details, so there is not enough here to assess performance or reproducibility.
+For your interests, the most relevant angle is applied AI workflow design rather than computer vision or time-series modeling directly. In news contexts, likely adjacent problems include document understanding, summarization, audience analytics, content recommendation, and operational automation. If you are expanding into image understanding, this post does not mention visual journalism, image verification, OCR, or multimodal analysis, so treat it as strategic context rather than a technical resource.
+Why it matters to you: useful for spotting real-world AI adoption patterns, but not a source of concrete CV or time-series techniques.</div>
+    </div>
+
+    <h2 style="font-size:16px;border-bottom:2px solid #e2e4e8;padding-bottom:6px;margin:24px 0 12px;">Databricks</h2>
+
+    <div style="margin:0 0 18px;padding:14px 16px;background:#ffffff;border:1px solid #e2e4e8;border-radius:8px;">
+      <a href="#" style="font-size:15px;font-weight:600;color:#1a56db;text-decoration:none;">Simplify AI agent orchestration with Lakebase Postgres</a>
+      <div style="color:#888;font-size:12px;margin:2px 0 8px;">2026-07-22</div>
+      <div style="font-size:14px;line-height:1.55;color:#2b2b2b;margin-top:6px;white-space:pre-line;">This Databricks post describes a production orchestration pattern for long-running AI document-parsing agents, built entirely inside Databricks using Lakebase Postgres, Databricks Apps, Lakeflow Jobs, MLflow, and Unity Catalog Volumes. The core contribution is showing how two Postgres tables—`tasks` and `task_attempts`—can act as a durable task queue without Kafka, Redis, Airflow, or Temporal. The design uses `FOR UPDATE SKIP LOCKED` for concurrent priority-aware dequeuing, lease expiration for crash recovery, idempotent webhooks for safe retries, and database-backed throttling based on either max concurrent tasks, token-per-minute budgets, or both.
+For your CV/imaging growth, the concrete use case is agentic document parsing: PDFs are stored in Unity Catalog Volumes, processed by vision/LLM-based Intelligent Document Processing jobs, and traced with MLflow for latency, token usage, cost, and confidence. The observability layer also uses Postgres `LISTEN/NOTIFY` plus Server-Sent Events for live dashboards.
+Why it matters to you: this is a practical blueprint for scaling image/document AI pipelines with reliable orchestration, cost tracking, and rate-limit control.</div>
+    </div>
+
+    <div style="margin:0 0 18px;padding:14px 16px;background:#ffffff;border:1px solid #e2e4e8;border-radius:8px;">
+      <a href="#" style="font-size:15px;font-weight:600;color:#1a56db;text-decoration:none;">The last mile: why great first-party data still doesn't make great marketing</a>
+      <div style="color:#888;font-size:12px;margin:2px 0 8px;">2026-07-21</div>
+      <div style="font-size:14px;line-height:1.55;color:#2b2b2b;margin-top:6px;white-space:pre-line;">This Databricks post argues that first-party customer data often fails to improve marketing because the "last mile" from lakehouse data to campaign execution is still broken. The key idea is the "composable canvas": a shared data foundation, semantic layer, context/CDP layer, decisioning layer, and apps/agents layer, all operating on the same customer data rather than relying on brittle point-to-point integrations, CSV exports, and batch syncs. Databricks positions its lakehouse and Agentic CDP as the center of this architecture, with AI agents able to reason over live customer data, trigger campaigns, and measure outcomes.
+For your time-series background, the practical relevance is in operationalizing temporal customer signals: churn propensity, offer eligibility, behavioral events, send-time optimization, and next-best-action decisions. The post is less about novel modeling and more about MLOps/activation: getting model outputs out of dashboards and into real-time workflows with governed data, semantic consistency, and low-latency execution.
+Why it matters to you: good models only create value when their predictions are wired into decisions, actions, and feedback loops.</div>
+    </div>
+
+    <h2 style="font-size:16px;border-bottom:2px solid #e2e4e8;padding-bottom:6px;margin:24px 0 12px;">Meta AI</h2>
+
+    <div style="margin:0 0 18px;padding:14px 16px;background:#ffffff;border:1px solid #e2e4e8;border-radius:8px;">
+      <a href="#" style="font-size:15px;font-weight:600;color:#1a56db;text-decoration:none;">How Meta's AI Models Are Powering the First Wave of Genesis Mission Projects</a>
+      <div style="color:#888;font-size:12px;margin:2px 0 8px;">2026-07-21</div>
+      <div style="font-size:14px;line-height:1.55;color:#2b2b2b;margin-top:6px;white-space:pre-line;">Meta's post describes how its open-source SAM 3 and DINOv3 models are being applied in the Genesis Mission and SYNAPS-I project to speed up analysis of scientific imaging data from X-ray and neutron facilities. The core contribution is not a new benchmark result, but a deployment story: using foundation models for segmentation and visual representation learning to reduce reliance on slow, manual annotation in experimental science workflows. SAM 3 is positioned as the segmentation component, while DINOv3 provides general-purpose visual features that can help adapt to specialized scientific images where labeled data is often scarce.
+For someone building CV skills, this is a useful example of foundation vision models moving beyond natural images into microscopy-like, materials, or beamline imagery. It also has a time-series angle: these facilities often produce sequential or streaming measurements, so faster segmentation could enable near-real-time experiment steering rather than offline analysis.
+Why it matters to you: SAM-style segmentation plus self-supervised DINO features are practical tools to study for domain-specific imaging problems with limited labels.</div>
+    </div>
+
+    <p style="color:#aaa;font-size:11px;margin-top:28px;">Generated by research-blog-digest &middot; summaries by gpt-5.5</p>
+  </div>
+</body>
+</html>

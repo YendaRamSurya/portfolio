@@ -321,6 +321,24 @@
       </div>
       <div class="row"><div class="k">Deliverables</div><div class="v"><a href="assets/1.4-Machine-Learning-Ram-Surya.pdf" target="_blank" rel="noopener">Write-up (PDF)</a> &nbsp;·&nbsp; <a href="https://chatgpt.com/g/g-6a52bcd92d6c819185d4450782f12612-submit-smart-ai-coach" target="_blank" rel="noopener">Try the Coach</a></div></div>
     </div>
+
+    <div class="artifact" style="margin-top:16px">
+      <div class="top">
+        <h3>Research Blog Digest Agent</h3>
+        <span class="badge">Personal Project · Running Daily</span>
+      </div>
+      <div class="row"><div class="k">Description</div><div class="v">A scheduled agent that checks eight research/engineering blogs (Google Research, Netflix Tech, OpenAI, Databricks, Meta AI, and others) daily, summarizes any new posts with an LLM tailored to my computer vision / time-series background, and emails the digest to my inbox.</div></div>
+      <div class="row"><div class="k">Objective</div><div class="v">Cut through blog-reading overhead by having an agent triage new posts and explain, in a few sentences, why each one is relevant to my specific work — rather than reading every post cover to cover.</div></div>
+      <div class="row"><div class="k">Process</div><div class="v">RSS + web-search fetch for sources → dedupe against previously seen posts (<em>state/seen.json</em>) → per-post LLM summarization with a fixed reader persona → HTML/plain-text email render → send via Gmail SMTP. Runs as a persistent daily loop in tmux, survives SSH disconnects.</div></div>
+      <div class="row"><div class="k">Tools</div><div class="v">Python, RSS parsing, OpenAI API (web search + summarization), Jinja2 email templating, Gmail SMTP, tmux/cron scheduling.</div></div>
+      <div class="row"><div class="k">Value</div>
+        <div class="v vp">
+          <div><div class="sk">Unique Value</div>Turns a generic digest into a personalized one — every summary explicitly ties the post back to my forecasting/CV work, not just a headline dump.</div>
+          <div><div class="sk">Relevance</div>A small end-to-end example of production agent design: scheduling, state tracking, dedup, prompting, and templated delivery.</div>
+        </div>
+      </div>
+      <div class="row"><div class="k">Deliverables</div><div class="v"><a href="assets/research-blog-digest-sample.html" target="_blank" rel="noopener">Sample digest email</a> &nbsp;·&nbsp; <a href="https://github.com/YendaRamSurya/ResearchBlog" target="_blank" rel="noopener">Source (GitHub) →</a></div></div>
+    </div>
   </section>
 
   <!-- CONTACT -->
