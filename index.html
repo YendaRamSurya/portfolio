@@ -339,6 +339,24 @@
       </div>
       <div class="row"><div class="k">Deliverables</div><div class="v"><a href="assets/research-blog-digest-sample.html" target="_blank" rel="noopener">Sample digest email</a> &nbsp;·&nbsp; <a href="https://github.com/YendaRamSurya/ResearchBlog" target="_blank" rel="noopener">Source (GitHub) →</a></div></div>
     </div>
+
+    <div class="artifact" style="margin-top:16px">
+      <div class="top">
+        <h3>Paper → Notebook</h3>
+        <span class="badge">Personal Project · Gemini 2.5 Pro</span>
+      </div>
+      <div class="row"><div class="k">Description</div><div class="v">A tool that turns a research paper — PDF upload or arXiv link — into an executable, educational Jupyter notebook: a reduced-scale PyTorch implementation of the paper's method, with rendered equations, explanatory markdown, baselines, and ablation experiments, runnable on CPU.</div></div>
+      <div class="row"><div class="k">Objective</div><div class="v">Close the gap between reading a paper and understanding it by generating runnable, from-scratch code that mirrors the paper's core method, instead of a static summary.</div></div>
+      <div class="row"><div class="k">Process</div><div class="v">PDF/arXiv → PyMuPDF extracts text and structure → Gemini 2.5 Pro analyzes the methodology and drafts a reduced-scale PyTorch implementation → nbformat assembles the notebook (abstract, intuition, LaTeX equations, code, baseline comparisons, visualizations) → one-click open in Colab.</div></div>
+      <div class="row"><div class="k">Tools</div><div class="v">FastAPI, Gemini 2.5 Pro, PyMuPDF, nbformat, Next.js/TypeScript/Tailwind frontend.</div></div>
+      <div class="row"><div class="k">Value</div>
+        <div class="v vp">
+          <div><div class="sk">Unique Value</div>Goes beyond summarizing a paper — produces a runnable implementation with baselines and ablations. The sample notebook implements PatchTST (ICLR 2023) from scratch, benchmarks it against an LSTM and a vanilla Transformer, and reproduces the paper's lookback-window ablation.</div>
+          <div><div class="sk">Relevance</div>A fast way to learn new architectures: generate a working reference implementation to study before building it from scratch, the same pattern behind the models in the Work section above.</div>
+        </div>
+      </div>
+      <div class="row"><div class="k">Deliverables</div><div class="v"><a href="assets/paper2notebook-sample.html" target="_blank" rel="noopener">Sample notebook (PatchTST)</a> &nbsp;·&nbsp; <a href="https://github.com/YendaRamSurya/paper-to-notebook" target="_blank" rel="noopener">Source (GitHub) →</a> &nbsp;·&nbsp; <a href="https://3000-01kyfczn2x15jndc8ccd2ga85s.cloudspaces.litng.ai/paper2notebook" target="_blank" rel="noopener">Live app →</a></div></div>
+    </div>
   </section>
 
   <!-- CONTACT -->
