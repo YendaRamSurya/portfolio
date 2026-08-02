@@ -297,6 +297,13 @@
         <p>Walmart: 20,000+ time series supporting ~$500B in planning at 3% WMAPE, with hierarchical reconciliation.</p>
         <div class="stack"><span>NHITS</span><span>PatchTST</span><span>MLflow</span></div>
       </div>
+      <div class="proj">
+        <div class="tag">Recommender Systems</div>
+        <h3>Two-Tower Movie Retrieval</h3>
+        <p>Neural two-tower retriever vs. Implicit ALS and Most-Popular on MovieLens-100K, under one honest, leakage-free, full-catalog evaluation.</p>
+        <div class="lnk"><a href="assets/recommendations-model-card.html" target="_blank" rel="noopener">Model card →</a></div>
+        <div class="stack"><span>PyTorch</span><span>Implicit ALS</span><span>In-batch Softmax</span></div>
+      </div>
     </div>
     <p class="repo">Code → <a href="https://github.com/YendaRamSurya" target="_blank" rel="noopener">github.com/YendaRamSurya</a></p>
   </section>
@@ -356,6 +363,24 @@
         </div>
       </div>
       <div class="row"><div class="k">Deliverables</div><div class="v"><a href="assets/paper2notebook-sample.html" target="_blank" rel="noopener">Sample notebook (PatchTST)</a> &nbsp;·&nbsp; <a href="https://github.com/YendaRamSurya/paper-to-notebook" target="_blank" rel="noopener">Source (GitHub) →</a> &nbsp;·&nbsp; <a href="https://3000-01kyfczn2x15jndc8ccd2ga85s.cloudspaces.litng.ai/paper2notebook" target="_blank" rel="noopener">Live app →</a></div></div>
+    </div>
+
+    <div class="artifact" style="margin-top:16px">
+      <div class="top">
+        <h3>Two-Tower Movie Retrieval</h3>
+        <span class="badge">Personal Project · Model Card</span>
+      </div>
+      <div class="row"><div class="k">Description</div><div class="v">A deliberately small candidate-generation experiment on MovieLens-100K: a neural two-tower retriever (ID embeddings, in-batch softmax) compared against Implicit ALS and Most-Popular baselines under one shared, chronological, full-catalog evaluation.</div></div>
+      <div class="row"><div class="k">Objective</div><div class="v">Practice evaluation discipline over model complexity — build a trustworthy, leakage-free offline comparison rather than chase the highest benchmark score, and report the result honestly even when the fancier architecture loses.</div></div>
+      <div class="row"><div class="k">Process</div><div class="v">Leave-last-out temporal split per user (train fit strictly before the held-out interaction) → full-catalog scoring with seen-item masking → Recall@10 / NDCG@10, with notebook assertions on split integrity, hand-verified metrics, and no seen-item leakage into recommendations.</div></div>
+      <div class="row"><div class="k">Tools</div><div class="v">PyTorch (two-tower embeddings, collision-aware softmax loss), Implicit (ALS), NumPy/SciPy/pandas, MovieLens-100K.</div></div>
+      <div class="row"><div class="k">Value</div>
+        <div class="v vp">
+          <div><div class="sk">Unique Value</div>Reports an honest negative result: under fixed, untuned settings, the two-tower trails even the popularity baseline (Recall@10 0.059 vs. ALS's 0.139). The model card documents why, and what a fair extension would look like, instead of tuning against the test set to look better.</div>
+          <div><div class="sk">Relevance</div>Demonstrates the evaluation rigor — temporal splits, full-catalog ranking, leakage checks — that production recommender and forecasting systems both depend on.</div>
+        </div>
+      </div>
+      <div class="row"><div class="k">Deliverables</div><div class="v"><a href="assets/recommendations-model-card.html" target="_blank" rel="noopener">Model card</a> &nbsp;·&nbsp; <a href="https://github.com/YendaRamSurya/Video_image/tree/main/notebooks/recommendations" target="_blank" rel="noopener">Source (GitHub) →</a></div></div>
     </div>
   </section>
 
