@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#131315">
+<title>JEPA vs. Multi-Head Attention</title>
+<meta name="description" content="Base blocks of JEPA and multi-head attention implemented from scratch, with a small honest MNIST demo and an explanation of why JEPA's predictive objective is argued to matter for general, human-like intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#131315; --bg-2:#0e0e10; --panel:#1a1a1e; --card:#161619;
+    --fg:#f3f3f4; --muted:#9a9aa3; --dim:#63636b;
+    --line:#26262b; --line-2:#33333a;
+    --green:#146c44; --green-h:#1a8253;
+    --blue:#5b8cff; --amber:#d99a3d; --red:#d9615a;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --max:880px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--bg); color:var(--fg); font-family:var(--sans);
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.011em}
+  a{color:#fff; border-bottom:1px solid var(--line-2)}
+  a:hover{border-color:#fff}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 26px}
+  .mono{font-family:var(--mono)}
+
+  header{border-bottom:1px solid var(--line); padding:36px 0 30px}
+  .kick{font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:14px}
+  h1{font-size:clamp(26px,4vw,36px); font-weight:800; letter-spacing:-.03em; line-height:1.1}
+  header p{color:var(--muted); font-size:15px; max-width:640px; margin-top:14px}
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+  .badge{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line-2); border-radius:999px; padding:5px 11px}
+
+  main{padding:44px 0 70px}
+  section{margin-bottom:44px}
+  .num{font-family:var(--mono); font-size:11px; color:var(--dim)}
+  h2{font-size:19px; font-weight:600; letter-spacing:-.015em; margin:4px 0 16px; display:flex; align-items:baseline; gap:10px}
+  h3{font-size:14.5px; font-weight:600; margin:18px 0 8px; color:var(--fg)}
+  p{color:var(--muted); font-size:14.5px; margin-bottom:10px}
+  p strong, li strong{color:var(--fg); font-weight:500}
+  ul, ol{color:var(--muted); font-size:14.5px; padding-left:20px; margin-bottom:10px}
+  li{margin-bottom:6px}
+  code{font-family:var(--mono); font-size:.88em; background:var(--panel); border:1px solid var(--line-2); border-radius:4px; padding:1px 5px; color:#dcdce0}
+
+  .card{border:1px solid var(--line); border-radius:14px; background:var(--card); padding:20px 22px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+
+  table{width:100%; border-collapse:collapse; font-size:14px; margin-top:6px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line)}
+  th{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500}
+  td{color:var(--fg)}
+  td.num, th.num{text-align:right; font-family:var(--mono)}
+  tr.winner td{color:#fff}
+  tr.winner td:first-child{position:relative; padding-left:20px}
+  tr.winner td:first-child::before{content:"●"; color:var(--green-h); position:absolute; left:0; font-size:10px; top:14px}
+  .tblwrap{overflow-x:auto}
+
+  .kv{display:grid; grid-template-columns:150px 1fr; gap:4px 16px; font-size:14px}
+  @media(max-width:560px){.kv{grid-template-columns:1fr}}
+  .kv dt{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:9px 0; border-top:1px solid var(--line)}
+  .kv dd{color:var(--fg); padding:9px 0; border-top:1px solid var(--line)}
+  .kv dt:first-of-type, .kv dd:first-of-type{border-top:0}
+
+  .note{border-left:2px solid var(--amber); background:rgba(217,154,61,.08); border-radius:0 8px 8px 0; padding:12px 16px; font-size:13.5px; color:#e3c68e}
+  .note strong{color:#f0dcae}
+
+  footer{border-top:1px solid var(--line); padding:26px 0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
+  footer span, footer a{font-family:var(--mono); font-size:11.5px; color:var(--dim); border:0}
+  footer a{color:var(--muted)}
+  footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kick">From Scratch · Concept Card</div>
+    <h1>JEPA vs. Multi-Head Attention</h1>
+    <p>Base blocks of multi-head attention and JEPA (Joint-Embedding Predictive Architecture), implemented from first principles in one notebook to make a specific point concrete: they are not competing architectures. MHA is a token-mixing mechanism; JEPA is a self-supervised training objective built on top of it. A small, honest MNIST demo backs up the mechanism, and the closing section covers why the field considers JEPA's design relevant to human-like, general intelligence.</p>
+    <div class="badges">
+      <span class="badge">Self-Supervised Learning</span>
+      <span class="badge">Transformers</span>
+      <span class="badge">PyTorch</span>
+      <span class="badge">MNIST</span>
+      <span class="badge">CPU-Trained</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="num">01</span> Overview</h2>
+    <p>Two things are built from scratch here, at the level of base blocks: <strong>Multi-Head Attention</strong>, the mechanism that lets a set of tokens exchange information within one forward pass, and <strong>JEPA</strong>, a self-supervised objective that trains an encoder by predicting a masked region's <em>representation</em> — not its pixels — from the visible region. JEPA's own context encoder, target encoder, and predictor are built out of transformer blocks that use MHA internally, so the fair comparison isn't "which one is better," it's "what problem does each one actually solve."</p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> Multi-head attention — the mechanism</h2>
+    <p>Scaled dot-product attention computed for all heads at once via reshape/transpose: project inputs to queries, keys, values; split into heads; compute <code>softmax(QK&#8407;/&#8730;d)V</code> per head; merge heads back; project out. Implemented bidirectionally (no causal mask) here, since JEPA's encoders process a <em>set</em> of image patches, not a left-to-right sequence.</p>
+    <div class="card">
+      <h3>What it learns</h3>
+      <p>The projection weights (<code>W_query</code>, <code>W_key</code>, <code>W_value</code>) that decide, per input, which tokens should attend to which. It has no notion of "collapse" or "objective" of its own — it faithfully computes whatever attention pattern the surrounding loss shapes it into.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> JEPA — the objective and architecture</h2>
+    <p>Five components, each its own block, wired together into one training loop:</p>
+    <div class="grid2">
+      <div class="card"><h3>Context encoder</h3><p>Transformer blocks applied to only the visible (context) patches. The only part of the model ever updated by backprop.</p></div>
+      <div class="card"><h3>Target encoder</h3><p>Architecturally identical, but its weights are an EMA of the context encoder's, updated under <code>no_grad</code> — never trained by gradient. Runs over the full, unmasked image.</p></div>
+      <div class="card"><h3>Block-wise masking</h3><p>Samples target block(s) as rectangles over the patch grid first, then a larger context region with any target overlap removed — JEPA's masking strategy, not single-random-patch masking.</p></div>
+      <div class="card"><h3>Predictor</h3><p>A small transformer that takes the context encoder's output plus positional "mask tokens" and predicts what the target encoder produced at the masked positions.</p></div>
+    </div>
+    <p style="margin-top:14px">The loss is a smooth-L1 distance between the predictor's guess and the target encoder's actual (stop-gradient) representation, at masked positions only. Because the target branch never receives a gradient, nothing in the loss can be minimized by collapsing every representation to a shared constant — the usual failure mode a naively symmetric predictive objective would fall into.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> Base blocks implemented</h2>
+    <ul>
+      <li><code>MultiHeadAttention</code> — vectorized scaled dot-product attention, optional causal mask.</li>
+      <li><code>TransformerBlock</code> — pre-norm residual MHA + MLP, the shared substrate for every JEPA component below.</li>
+      <li><code>PatchEmbed</code> — strided-convolution patch embedding (ViT-style).</li>
+      <li><code>Encoder</code> — shared architecture for both the context encoder and the target encoder.</li>
+      <li><code>Predictor</code> — mask-token-conditioned shallow transformer, predicts target representations.</li>
+      <li>Block-wise mask sampling + EMA target-encoder update, plus a stop-gradient sanity check (context encoder gets gradients, target encoder never does).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span> What's different, and why it matters</h2>
+    <div class="tblwrap card">
+      <table>
+        <thead><tr><th>&nbsp;</th><th>Multi-Head Attention</th><th>JEPA</th></tr></thead>
+        <tbody>
+          <tr><td><strong>What it is</strong></td><td>A layer: mixes information across tokens within one forward pass.</td><td>A training paradigm: what to predict during pretraining, and in what space.</td></tr>
+          <tr><td><strong>Where it lives</strong></td><td>Inside every transformer block, including JEPA's own encoders and predictor.</td><td>Above the architecture — JEPA's blocks <em>are</em> transformer blocks.</td></tr>
+          <tr><td><strong>Failure mode</strong></td><td>None inherent to the mechanism — it computes whatever the loss shapes it into.</td><td>Representational collapse, avoided by the context/target asymmetry and stop-gradient EMA.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px">Swap the token-mixing mechanism inside JEPA's blocks — a convolution, an SSM/Mamba block, anything — and its context/target/predictor/EMA/masking structure is unaffected, because that structure is a statement about what representation to learn, not about how information moves within a forward pass. JEPA is not "instead of" attention; it's a way of choosing what attention (or any trainable mixer) gets optimized to represent.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span> Why JEPA is argued to be good for general, human-like intelligence</h2>
+    <p>Generative self-supervised objectives (masked pixel/token reconstruction, next-token prediction over raw input) force a model to spend capacity predicting every low-level detail of a masked region, including the parts that are fundamentally unpredictable from context — exact pixel noise, stroke texture. JEPA instead predicts the masked region's <em>encoded representation</em>, produced by a teacher network whose job is to have already discarded whatever isn't predictable or useful.</p>
+    <p>This is the crux of Yann LeCun's argument in <em>"A Path Towards Autonomous Machine Intelligence"</em>: human and animal learning doesn't appear to work by reconstructing every pixel of sensory input. Brains seem to build predictive, abstract world models that capture what matters for prediction and action while discarding noise. A JEPA-style objective is a concrete, trainable version of that idea — it is structurally pushed toward abstraction, because the easiest way to reduce prediction loss against a stop-gradient target is to make the representation invariant to nuisance detail, not to memorize it.</p>
+    <ul>
+      <li><strong>Sample/compute efficiency</strong> — no capacity spent reproducing pixel-level noise, so the learning signal concentrates on structure.</li>
+      <li><strong>Collapse avoidance without hand-crafted negatives</strong> — the stop-gradient/EMA asymmetry solves what contrastive learning solves with large negative batches, without needing them.</li>
+      <li><strong>A path toward world models, not just classifiers</strong> — LeCun's broader architecture treats JEPA as the perception component feeding a predictive world model and a planner, not a standalone task network.</li>
+    </ul>
+    <div class="note"><strong>Honest caveat:</strong> this is a hypothesis the field is actively testing, not a settled result. JEPA's advantage over generative pretraining is best documented so far at much larger scale (I-JEPA, V-JEPA) than the demo below. Whether "predict in latent space" is a necessary ingredient of general intelligence, versus one useful inductive bias among several, remains an open question — not something a 64-dimensional encoder trained on MNIST can resolve.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span> Small demo results</h2>
+    <p>6 epochs on 15,000 MNIST images (CPU, ~36s), then a linear probe: freeze the encoder, mean-pool patch representations, train <em>only a linear classifier</em> for 10-way digit classification — compared against the identical procedure on a randomly initialized encoder of the same architecture, never trained.</p>
+    <div class="card tblwrap">
+      <table>
+        <thead><tr><th>Encoder</th><th class="num">Linear-probe test acc.</th></tr></thead>
+        <tbody>
+          <tr class="winner"><td>JEPA-pretrained context encoder</td><td class="num">52.43%</td></tr>
+          <tr><td>Random-init encoder (baseline)</td><td class="num">48.83%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px">A +3.6-point gap, with no labels ever used during JEPA pretraining. Modest, and expected to be modest at this scale — a 2-block, 64-dimensional encoder trained on 15K images for 6 epochs on CPU. The pretraining loss itself drops sharply for the first four epochs (<code>0.089 → 0.031 → 0.025 → 0.024</code>) then partially rises (<code>→ 0.030 → 0.042</code>), reported as-is rather than tuned away: the target encoder is a moving target, so a rising raw loss late in training isn't on its own evidence the representations are getting worse — which is exactly why the linear probe, not the loss curve, is the number that matters here.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span> Limitations</h2>
+    <ul>
+      <li>Single seed, single run — no variance estimate on either probe accuracy.</li>
+      <li>Masks are sampled once per batch and shared across it, a simplification versus per-image masking in the original I-JEPA.</li>
+      <li>Mean-pooling is a simple readout; larger JEPA implementations often use attention pooling instead.</li>
+      <li>64-dim, 2-block encoders on 28×28 MNIST are far below the scale at which JEPA's documented advantages over pixel-reconstruction pretraining become clearly visible in the literature.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">09</span> Reproducibility</h2>
+    <dl class="kv">
+      <dt>Environment</dt><dd><code>uv</code>-managed venv, PyTorch/torchvision, executed via <code>nbclient</code></dd>
+      <dt>Determinism</dt><dd>Fixed seed 42 (Python <code>random</code> + PyTorch), re-seeded at the start of the training section</dd>
+      <dt>Dataset</dt><dd>MNIST via <code>torchvision.datasets.MNIST</code> — 15K pretraining images, 5K/3K probe train/test, all disjoint</dd>
+      <dt>Artifact</dt><dd><code>jepa_from_scratch.ipynb</code> — executed notebook with all outputs, including the loss-curve plot</dd>
+      <dt>Source</dt><dd><a href="https://github.com/YendaRamSurya/Video_image/tree/main/notebooks/jepa" target="_blank" rel="noopener">github.com/YendaRamSurya/Video_image →</a></dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>Concept card · Ram Surya Yenda</span>
+  <a href="../index.html">← Back to portfolio</a>
+</footer>
+
+</body>
+</html>

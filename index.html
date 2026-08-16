@@ -382,6 +382,24 @@
       </div>
       <div class="row"><div class="k">Deliverables</div><div class="v"><a href="assets/recommendations-model-card.html" target="_blank" rel="noopener">Model card</a> &nbsp;·&nbsp; <a href="https://github.com/YendaRamSurya/Video_image/tree/main/notebooks/recommendations" target="_blank" rel="noopener">Source (GitHub) →</a></div></div>
     </div>
+
+    <div class="artifact" style="margin-top:16px">
+      <div class="top">
+        <h3>JEPA vs. Multi-Head Attention</h3>
+        <span class="badge">Personal Project · From Scratch</span>
+      </div>
+      <div class="row"><div class="k">Description</div><div class="v">Base blocks of multi-head attention and JEPA (Joint-Embedding Predictive Architecture) implemented from scratch in one notebook: context encoder, EMA target encoder, block-wise masking, and a predictor trained to match masked-region representations rather than pixels.</div></div>
+      <div class="row"><div class="k">Objective</div><div class="v">Make precise, instead of asserted, why JEPA and MHA aren't competing architectures — MHA is a token-mixing mechanism, JEPA is a training objective built on top of transformer blocks that use MHA internally — and explain why JEPA's predict-in-latent-space design is argued to matter for human-like, general intelligence.</div></div>
+      <div class="row"><div class="k">Process</div><div class="v">Vectorized MHA → transformer block → JEPA's five components (patch embed, context/target encoder, block-wise masking, predictor) → a stop-gradient sanity check → a short, honest CPU training run on MNIST → a linear probe comparing frozen JEPA-pretrained features against a frozen randomly initialized encoder of identical architecture.</div></div>
+      <div class="row"><div class="k">Tools</div><div class="v">PyTorch, MNIST (torchvision), EMA target-encoder updates, block-wise (I-JEPA-style) masking, linear probing.</div></div>
+      <div class="row"><div class="k">Value</div>
+        <div class="v vp">
+          <div><div class="sk">Unique Value</div>Reports a small, reproducible gap (52.4% vs. 48.8% linear-probe accuracy, +3.6 points, no labels used in pretraining) rather than a tuned benchmark, and is upfront that the pretraining loss curve partially rises late in training — explaining why, and why the linear probe rather than the loss is the number that actually settles whether the representations improved.</div>
+          <div><div class="sk">Relevance</div>Demonstrates first-principles understanding of both a core transformer mechanism and a current self-supervised learning paradigm, and connects the implementation directly to the argument (LeCun's JEPA) for why predictive world models in latent space are a promising direction toward general intelligence.</div>
+        </div>
+      </div>
+      <div class="row"><div class="k">Deliverables</div><div class="v"><a href="assets/jepa-vs-mha-card.html" target="_blank" rel="noopener">Concept card</a> &nbsp;·&nbsp; <a href="https://github.com/YendaRamSurya/Video_image/tree/main/notebooks/jepa" target="_blank" rel="noopener">Source (GitHub) →</a></div></div>
+    </div>
   </section>
 
   <!-- CONTACT -->
